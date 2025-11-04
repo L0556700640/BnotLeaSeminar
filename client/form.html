@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="bootstrap.css">
+    <title>חותם של כבוד</title>
+</head>
+
+<body>
+    <header>
+        <ul>
+            <img src="./imgs/logo.png" alt="logo" id="logo">
+            <h3>שלום</h3>
+            <h2 id="studentName">טוענת...</h2>
+        </ul>
+    </header>
+
+    <main>
+        <div id="alreadyFilledMessage"
+            style="display: none; text-align: center; font-size: 24px; color: #220054; margin: 50px;">
+            <h2>כבר מילאת את הטופס היום! 😊</h2>
+            <p>נתראה מחר!</p>
+            <a href="points.html"><button class="btn btn-light">צפייה בנקודות</button></a>
+        </div>
+
+        <form id="selectForm" style="display: none;">
+            <div>
+                <input type="checkbox" name="IdoIt" value="collar" id="collar" class="checkbox">
+                <label for="collar">
+                    <img src="./imgs/colar.png" alt="">
+                    <span>צווארון</span>
+                </label>
+            </div>
+
+            <div>
+                <input type="checkbox" name="IdoIt" value="hair" id="hair" class="checkbox">
+                <label for="hair">
+                    <img src="./imgs/hair.png" alt="">
+                    <span>שיער</span>
+                </label>
+            </div>
+
+            <div>
+                <input type="checkbox" name="IdoIt" value="makeup" id="makeup" class="checkbox">
+                <label for="makeup">
+                    <img src="./imgs/makeup.png" alt="">
+                    <span>איפור</span>
+                </label>
+            </div>
+
+            <div>
+                <input type="checkbox" name="IdoIt" value="shoes" id="shoes" class="checkbox">
+                <label for="shoes">
+                    <img src="./imgs/shoes.png" id="little" alt="">
+                    <span>נעליים</span>
+                </label>
+            </div>
+
+            <div>
+                <input type="checkbox" name="IdoIt" value="sweater" id="sweater" class="checkbox">
+                <label for="sweater">
+                    <img src="./imgs/sweater.png" alt="">
+                    <span>סוודר</span>
+                </label>
+            </div>
+
+            <div style="width: 100%; text-align: center; margin-top: 20px;">
+                <button type="submit" class="btn btn-light" id="btnSubmit">שמירה</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <ul>
+            <a href="points.html"><input class="btn btn-light" type="button" value="סך הנקודות שצברתי"
+                    id="btnPoints"></a>
+            <h5 style="padding-top:20%;">STS-AM ©</h5>
+        </ul>
+    </footer>
+
+    <script>
+        const SERVER_URL = 'http://localhost:3000';
+
+        function getStudentFromSession() {
+            const data = sessionStorage.getItem('currentStudent');
+            return data ? JSON.parse(data) : null;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const student = getStudentFromSession();
+
+            if (!student) {
+                alert('לא נמצאו פרטי תלמידה. חזרה לדף הכניסה.');
+                window.location.href = 'main.html';
+                return;
+            }
+
+            // הצגת שם התלמידה
+            document.getElementById('studentName').textContent = `${student.firstName} ${student.lastName}`;
+
+            // בדיקה אם כבר מילאה היום
+            if (!student.canFillToday) {
+                document.getElementById('alreadyFilledMessage').style.display = 'block';
+            } else {
+                document.getElementById('selectForm').style.display = 'flex';
+            }
+
+            // טיפול בשליחת הטופס
+            const form = document.getElementById('selectForm');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    const checkboxes = document.querySelectorAll('.checkbox:checked');
+                    const selections = Array.from(checkboxes).map(cb => cb.value);
+
+                    if (selections.length === 0) {
+                        alert('אנא בחרי לפחות פריט אחד');
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(`${SERVER_URL}/api/submit`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                studentId: student.id,
+                                selections: selections
+                            })
+                        });
+
+                        const result = await response.json();
+
+                        if (result.success) {
+                            alert(`כל הכבוד! צברת ${result.pointsAdded} נקודות היום 🎉`);
+                            window.location.href = 'points.html';
+                        } else {
+                            alert(result.message || 'שגיאה בשמירת הנתונים');
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        alert('שגיאה בחיבור לשרת');
+                        setTimeout(() => {
+                            window.location.href = './main.html';
+
+                        }, 3000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

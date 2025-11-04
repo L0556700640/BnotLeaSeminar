@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="points.css">
+    <title>הנקודות שלי</title>
+</head>
+
+<body>
+
+    <header>
+        <img id="logo" src="imgs/logo.png" alt="לוגו">
+    </header>
+
+    <section class="score-section">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path id="circlePath" fill="none" stroke-width="4" stroke="none" d="
+              M 10, 50
+              a 40,40 0 1,1 80,0
+              a 40,40 0 1,1 -80,0
+            " />
+            <text id="text">
+                <textPath href="#circlePath">צברת עד עתה</textPath>
+            </text>
+        </svg>
+
+        <div id="honor">טוענת...</div>
+
+        <div id="breakdown" style="margin-top: 30px; text-align: center; font-size: 18px;">
+            <h3>פירוט נקודות:</h3>
+            <p id="collarPoints">צווארון: --</p>
+            <p id="hairPoints">שיער: --</p>
+            <p id="makeupPoints">איפור: --</p>
+            <p id="shoesPoints">נעליים: --</p>
+            <p id="sweaterPoints">סוודר: --</p>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        const SERVER_URL = 'http://localhost:3000';
+
+        const goldColors = ['#C0C0C0', '#D3D3D3', '#E8E8E8', '#B0B0B0', '#FFFFFF'];
+        const myConfetti = confetti.create(null, { resize: true, useWorker: true });
+
+        function goldRain() {
+            myConfetti({ particleCount: 12, angle: 90, spread: 300, startVelocity: 50, gravity: 0.5, origin: { x: 0, y: 0.1 }, colors: goldColors });
+            myConfetti({ particleCount: 12, angle: 90, spread: 300, startVelocity: 50, gravity: 0.5, origin: { x: 1, y: 0.1 }, colors: goldColors });
+            requestAnimationFrame(goldRain);
+        }
+
+        function getStudentFromSession() {
+            const data = sessionStorage.getItem('currentStudent');
+            return data ? JSON.parse(data) : null;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const student = getStudentFromSession();
+
+            if (!student) {
+                alert('לא נמצאו פרטי תלמידה');
+                window.location.href = 'main.html';
+                return;
+            }
+
+            try {
+                // קבלת נתונים עדכניים מהשרת
+                const response = await fetch(`${SERVER_URL}/api/student/${student.id}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const updatedStudent = result.student;
+
+                    // הצגת סה"כ נקודות
+                    document.getElementById('honor').textContent = `${updatedStudent.totalPoints} נקודות`;
+
+                    // הצגת פירוט (נצטרך לשלוף את הפירוט מהשרת)
+                    // כרגע נציג רק את הסכום הכולל
+
+                    goldRain();
+                    setTimeout(() => {
+                        window.location.href = './main.html';
+
+                    },3000);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('honor').textContent = 'שגיאה בטעינה';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

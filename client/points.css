@@ -1,0 +1,228 @@
+body {
+    background-image: url("pic/high background.png");
+    background-size: 100%;
+    font-family: 'Heebo', sans-serif;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    font-family: 'Google Sans', sans-serif, system-ui;
+    overflow: hidden;
+
+}
+
+#logo {
+    width: 600px;
+
+}
+
+header {
+    display: flex;
+    justify-content: center;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    padding: 20px;
+    width: 300px;
+}
+
+/* עיצוב בסיסי לפריטים בתוך הרשת */
+.grid-item {
+    background: transparent;
+    padding: 50px;
+    text-align: center;
+    grid-column: 2 / 3;
+
+
+}
+
+
+#item2 {
+    font-size: 50px;
+
+    /* **תיקון קריטי 1:** הגדרת מיקום יחסי */
+    position: relative;
+
+    /* ממרכז את האלמנט ב-Grid */
+    grid-column: 2 / 3;
+
+    /* גובה שמגדיר את הרדיוס המקסימלי של הכתר (נדרש לכוונון) */
+    height: 150px;
+
+    /* מוודא שהאלמנט לא יכווץ לאפס רוחב */
+    width: 100%;
+
+    /* ביטול ה-padding שנוסף על ידי .grid-item כי הוא מפריע ל-position: absolute */
+    padding: 0;
+}
+
+/* .char {
+    /* **תיקון קריטי 2:** זה חיוני למיקום האותיות יחסית ל-#text-crown */
+/* position: absolute; */
+
+/* ביטול width: 200px המיותר ששלחת, הוא מבלבל את המיקום */
+/* width: 200px; */
+
+/* font-size: 48px;
+    top: 50%;
+    left: 50%; */
+
+/* גובה רדיוס הקשת (מגדיר כמה רחוק מהמרכז האות תמוקם) */
+/* height: 100px; */
+/* נקודת הסיבוב - עדיף למרכז (50%) כדי שהאות תהיה בדיוק מתחת לנקודת הסיבוב */
+/* transform-origin: 50% 100%;
+
+    white-space: pre;
+    display: inline-block;
+} */
+
+/* .char:nth-child(1) {
+    transform: translate(-50%, -100%) rotate(-90deg);
+}
+
+.char:nth-child(2) {
+    transform: translate(-50%, -100%) rotate(-70deg);
+}
+
+.char:nth-child(3) {
+    transform: translate(-50%, -100%) rotate(-50deg);
+}
+
+.char:nth-child(4) {
+    transform: translate(-50%, -100%) rotate(-30deg);
+}
+
+.char:nth-child(5) {
+    transform: translate(-50%, -100%) rotate(-10deg);
+}
+
+.char:nth-child(6) {
+    transform: translate(-50%, -100%) rotate(10deg);
+}
+
+.char:nth-child(7) {
+    transform: translate(-50%, -100%) rotate(30deg);
+}
+
+.char:nth-child(8) {
+    transform: translate(-50%, -100%) rotate(50deg);
+}
+
+.char:nth-child(9) {
+    transform: translate(-50%, -100%) rotate(70deg);
+}
+
+.char:nth-child(10) {
+    transform: translate(-50%, -100%) rotate(90deg);
+} */
+
+
+svg {
+    width: 80vmin;
+    overflow: visible;
+}
+
+path {
+    opacity: var(--show, 0);
+    transition: opacity 0.2s;
+}
+
+.score-section {
+    display: flex;
+    flex-direction: column;
+    /* אחד מעל השני */
+    align-items: center;
+    /* מרכז אופקי */
+    justify-content: center;
+    /* מרכז אנכי אם רוצים */
+    gap: 20px;
+    /* רווח בין ה־SVG ל־#honor */
+}
+
+#honor {
+    font-size: 48px;
+    text-align: center;
+    animation: honor 1.5s ease-in-out infinite alternate;
+}
+
+
+
+@keyframes honor {
+
+    /* מצב התחלה (0%) */
+    0% {
+        /* מיקום רגיל - מעט למטה */
+        transform: scale(0.7);
+        /* גודל התחלתי קטן יותר (70% מהגודל המקורי) */
+    }
+
+    /* מצב סיום (100%) */
+    100% {
+
+        transform: scale(1.2);
+        /* גודל סופי גדול יותר (120% מהגודל המקורי) */
+    }
+}
+
+body {
+    background-image: url("imgs/high background.png");
+    background-size: cover;
+    font-family: 'Heebo', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow: hidden;
+    margin: 0;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#logo {
+    width: 600px;
+}
+
+.score-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    /* רווח בין ה-SVG ל-#honor */
+}
+
+svg {
+    width: 50vmin;
+    /* אפשר לשנות כדי להקטין או להגדיל את המעגל */
+    overflow: visible;
+}
+
+#text {
+    font-family: monospace;
+    font-size: 10px;
+    /* גודל טקסט מעוגל */
+    font-weight: bold;
+    fill: black;
+}
+
+#honor {
+    font-size: 48px;
+    text-align: center;
+    animation: honor 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes honor {
+    0% {
+        transform: scale(0.7);
+    }
+
+    100% {
+        transform: scale(1.2);
+    }
+}
